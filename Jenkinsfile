@@ -46,8 +46,8 @@ pipeline{
                         bat 'echo %DOCKER_HUB_PASSWORD% | docker login -u %DOCKER_HUB_USERNAME% --password-stdin'
                         bat 'docker push anuaadhi/devops-capstone:latest'
                     }
-        }
-}
-        }
-}
-}
+         }
+       }
+         }
+ }
+
