@@ -33,7 +33,7 @@ pipeline{
             }
             stage('Docker Build'){
                 steps{
-                    bat 'docker build -t anuaadhi/devops-capstone:latest .'
+                    bat 'docker build -t devops-capstone:latest .'
                 }
             }
             stage('Docker Push'){
@@ -43,8 +43,12 @@ pipeline{
                          passwordVariable: 'DOCKER_HUB_PASSWORD', 
                          usernameVariable: 'DOCKER_HUB_USERNAME'
                          )]) {
-                        bat 'echo %DOCKER_HUB_PASSWORD% | docker login -u %DOCKER_HUB_USERNAME% --password-stdin'
-                        bat 'docker push anuaadhi/devops-capstone:latest'
+                        bat '''
+                @echo off
+                echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
+                docker tag devops-capstone:latest %DOCKER_USER%/devops-capstone:latest
+                docker push %DOCKER_USER%/devops-capstone:latest
+            '''
                     }
          }
        }
