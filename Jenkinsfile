@@ -45,9 +45,9 @@ pipeline{
                          )]) {
                         bat '''
                 @echo off
-                echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
-                docker tag devops-capstone:latest %DOCKER_USER%/devops-capstone:latest
-                docker push %DOCKER_USER%/devops-capstone:latest
+                echo %DOCKER_HUB_PASSWORD% | docker login -u %DOCKER_HUB_USERNAME% --password-stdin
+                docker tag devops-capstone:latest %DOCKER_HUB_USERNAME%/devops-capstone:latest
+                docker push %DOCKER_HUB_USERNAME%/devops-capstone:latest
             '''
                     }
          }
