@@ -8,6 +8,6 @@ public class HomeController {
 
     @GetMapping("/")
     public String home() {
-        return "Welcome to DevOps Capstone Project!";
+        return "Welcome to DevOps Capstone Project! - CI/CD Build Updated";
     }
 }
